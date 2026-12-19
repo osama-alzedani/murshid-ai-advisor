@@ -1,0 +1,9 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+data/registrar.db
+logs/
+.pytest_cache/
+.DS_Store
