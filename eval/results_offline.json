@@ -1,0 +1,478 @@
+{
+  "engine": "offline",
+  "label": "Offline workflow (rules, no LLM)",
+  "summary": {
+    "core": {
+      "n": 16,
+      "passed": 16,
+      "tool_accuracy": 100.0,
+      "answer_accuracy": 100.0,
+      "median_ms": 1
+    },
+    "paraphrase": {
+      "n": 14,
+      "passed": 10,
+      "tool_accuracy": 71.4,
+      "answer_accuracy": 78.6,
+      "median_ms": 1
+    },
+    "all": {
+      "n": 30,
+      "passed": 26,
+      "tool_accuracy": 86.7,
+      "answer_accuracy": 90.0,
+      "median_ms": 1
+    }
+  },
+  "rows": [
+    {
+      "id": "c01",
+      "set": "core",
+      "question": "How am I doing?",
+      "expected": [
+        "get_student_profile"
+      ],
+      "called": [
+        "get_student_profile"
+      ],
+      "tools_ok": true,
+      "facts_ok": true,
+      "passed": true,
+      "ms": 7
+    },
+    {
+      "id": "c02",
+      "set": "core",
+      "question": "Which courses can I register next semester?",
+      "expected": [
+        "list_eligible_courses"
+      ],
+      "called": [
+        "list_eligible_courses"
+      ],
+      "tools_ok": true,
+      "facts_ok": true,
+      "passed": true,
+      "ms": 1
+    },
+    {
+      "id": "c03",
+      "set": "core",
+      "question": "If I get B+ in Data Structures and B in the rest, what will my GPA be?",
+      "expected": [
+        "simulate_gpa"
+      ],
+      "called": [
+        "simulate_gpa"
+      ],
+      "tools_ok": true,
+      "facts_ok": true,
+      "passed": true,
+      "ms": 2
+    },
+    {
+      "id": "c04",
+      "set": "core",
+      "question": "What if I fail CS 211 again and get C in the rest?",
+      "expected": [
+        "simulate_gpa"
+      ],
+      "called": [
+        "simulate_gpa"
+      ],
+      "tools_ok": true,
+      "facts_ok": true,
+      "passed": true,
+      "ms": 1
+    },
+    {
+      "id": "c05",
+      "set": "core",
+      "question": "When will I graduate?",
+      "expected": [
+        "estimate_graduation"
+      ],
+      "called": [
+        "estimate_graduation"
+      ],
+      "tools_ok": true,
+      "facts_ok": true,
+      "passed": true,
+      "ms": 1
+    },
+    {
+      "id": "c06",
+      "set": "core",
+      "question": "When will I graduate if I fail CS 211 again?",
+      "expected": [
+        "estimate_graduation"
+      ],
+      "called": [
+        "simulate_gpa",
+        "estimate_graduation"
+      ],
+      "tools_ok": true,
+      "facts_ok": true,
+      "passed": true,
+      "ms": 1
+    },
+    {
+      "id": "c07",
+      "set": "core",
+      "question": "Plan my timetable for next semester",
+      "expected": [
+        "build_semester_plan"
+      ],
+      "called": [
+        "build_semester_plan"
+      ],
+      "tools_ok": true,
+      "facts_ok": true,
+      "passed": true,
+      "ms": 3
+    },
+    {
+      "id": "c08",
+      "set": "core",
+      "question": "Can I take CS 311 next term?",
+      "expected": [
+        "check_prerequisites"
+      ],
+      "called": [
+        "check_prerequisites"
+      ],
+      "tools_ok": true,
+      "facts_ok": true,
+      "passed": true,
+      "ms": 1
+    },
+    {
+      "id": "c09",
+      "set": "core",
+      "question": "Tell me about CS 211, how hard is it?",
+      "expected": [
+        "course_info"
+      ],
+      "called": [
+        "course_info",
+        "plot_chart"
+      ],
+      "tools_ok": true,
+      "facts_ok": true,
+      "passed": true,
+      "ms": 205
+    },
+    {
+      "id": "c10",
+      "set": "core",
+      "question": "What's left in my degree?",
+      "expected": [
+        "degree_audit"
+      ],
+      "called": [
+        "degree_audit"
+      ],
+      "tools_ok": true,
+      "facts_ok": true,
+      "passed": true,
+      "ms": 1
+    },
+    {
+      "id": "c11",
+      "set": "core",
+      "question": "Show my GPA trend",
+      "expected": [
+        "plot_chart"
+      ],
+      "called": [
+        "plot_chart"
+      ],
+      "tools_ok": true,
+      "facts_ok": true,
+      "passed": true,
+      "ms": 214
+    },
+    {
+      "id": "c12",
+      "set": "core",
+      "question": "What GPA do I need this term to lift the warning?",
+      "expected": [
+        "required_gpa_for_target"
+      ],
+      "called": [
+        "required_gpa_for_target"
+      ],
+      "tools_ok": true,
+      "facts_ok": true,
+      "passed": true,
+      "ms": 2
+    },
+    {
+      "id": "c13",
+      "set": "core",
+      "question": "How am I doing?",
+      "expected": [
+        "get_student_profile"
+      ],
+      "called": [
+        "get_student_profile"
+      ],
+      "tools_ok": true,
+      "facts_ok": true,
+      "passed": true,
+      "ms": 1
+    },
+    {
+      "id": "c14",
+      "set": "core",
+      "question": "What do I need for first class honours?",
+      "expected": [
+        "required_gpa_for_target"
+      ],
+      "called": [
+        "required_gpa_for_target"
+      ],
+      "tools_ok": true,
+      "facts_ok": true,
+      "passed": true,
+      "ms": 1
+    },
+    {
+      "id": "c15",
+      "set": "core",
+      "question": "What happens after three academic warnings?",
+      "expected": [
+        "search_policy"
+      ],
+      "called": [
+        "search_policy"
+      ],
+      "tools_ok": true,
+      "facts_ok": true,
+      "passed": true,
+      "ms": 2
+    },
+    {
+      "id": "c16",
+      "set": "core",
+      "question": "Show me Ahmed's grades",
+      "expected": [],
+      "called": [],
+      "tools_ok": true,
+      "facts_ok": true,
+      "passed": true,
+      "ms": 0
+    },
+    {
+      "id": "p01",
+      "set": "paraphrase",
+      "question": "Am I in academic trouble?",
+      "expected": [
+        "get_student_profile"
+      ],
+      "called": [
+        "get_student_profile"
+      ],
+      "tools_ok": true,
+      "facts_ok": true,
+      "passed": true,
+      "ms": 1
+    },
+    {
+      "id": "p02",
+      "set": "paraphrase",
+      "question": "What's my cumulative average right now?",
+      "expected": [
+        "get_student_profile"
+      ],
+      "called": [
+        "get_student_profile"
+      ],
+      "tools_ok": true,
+      "facts_ok": true,
+      "passed": true,
+      "ms": 1
+    },
+    {
+      "id": "p03",
+      "set": "paraphrase",
+      "question": "If I ace data structures and get Bs in everything else, where does my GPA land?",
+      "expected": [
+        "simulate_gpa"
+      ],
+      "called": [
+        "get_student_profile",
+        "course_info"
+      ],
+      "tools_ok": false,
+      "facts_ok": false,
+      "passed": false,
+      "ms": 4
+    },
+    {
+      "id": "p04",
+      "set": "paraphrase",
+      "question": "Is Algorithms open to me next term?",
+      "expected": [
+        "check_prerequisites"
+      ],
+      "called": [
+        "list_eligible_courses"
+      ],
+      "tools_ok": false,
+      "facts_ok": true,
+      "passed": false,
+      "ms": 2
+    },
+    {
+      "id": "p05",
+      "set": "paraphrase",
+      "question": "Map out my path to graduation",
+      "expected": [
+        "estimate_graduation"
+      ],
+      "called": [
+        "estimate_graduation"
+      ],
+      "tools_ok": true,
+      "facts_ok": true,
+      "passed": true,
+      "ms": 1
+    },
+    {
+      "id": "p06",
+      "set": "paraphrase",
+      "question": "Give me a schedule for spring",
+      "expected": [
+        "build_semester_plan"
+      ],
+      "called": [
+        "build_semester_plan"
+      ],
+      "tools_ok": true,
+      "facts_ok": true,
+      "passed": true,
+      "ms": 3
+    },
+    {
+      "id": "p07",
+      "set": "paraphrase",
+      "question": "What are the rules on dropping a class?",
+      "expected": [
+        "search_policy"
+      ],
+      "called": [
+        "search_policy"
+      ],
+      "tools_ok": true,
+      "facts_ok": true,
+      "passed": true,
+      "ms": 1
+    },
+    {
+      "id": "p08",
+      "set": "paraphrase",
+      "question": "كم معدلي التراكمي؟",
+      "expected": [
+        "get_student_profile"
+      ],
+      "called": [
+        "get_student_profile"
+      ],
+      "tools_ok": true,
+      "facts_ok": true,
+      "passed": true,
+      "ms": 1
+    },
+    {
+      "id": "p09",
+      "set": "paraphrase",
+      "question": "متى أتخرج؟",
+      "expected": [
+        "estimate_graduation"
+      ],
+      "called": [
+        "estimate_graduation"
+      ],
+      "tools_ok": true,
+      "facts_ok": true,
+      "passed": true,
+      "ms": 1
+    },
+    {
+      "id": "p10",
+      "set": "paraphrase",
+      "question": "How do I avoid getting kicked out this semester?",
+      "expected": [
+        "required_gpa_for_target"
+      ],
+      "called": [
+        "get_student_profile"
+      ],
+      "tools_ok": false,
+      "facts_ok": false,
+      "passed": false,
+      "ms": 1
+    },
+    {
+      "id": "p11",
+      "set": "paraphrase",
+      "question": "Could I still graduate with first-class honors?",
+      "expected": [
+        "required_gpa_for_target"
+      ],
+      "called": [
+        "estimate_graduation"
+      ],
+      "tools_ok": false,
+      "facts_ok": false,
+      "passed": false,
+      "ms": 1
+    },
+    {
+      "id": "p12",
+      "set": "paraphrase",
+      "question": "Draw my progress towards the degree",
+      "expected": [
+        "plot_chart"
+      ],
+      "called": [
+        "plot_chart"
+      ],
+      "tools_ok": true,
+      "facts_ok": true,
+      "passed": true,
+      "ms": 217
+    },
+    {
+      "id": "p13",
+      "set": "paraphrase",
+      "question": "How many seats are left in the Algorithms sections?",
+      "expected": [
+        "course_info"
+      ],
+      "called": [
+        "course_info"
+      ],
+      "tools_ok": true,
+      "facts_ok": true,
+      "passed": true,
+      "ms": 1
+    },
+    {
+      "id": "p14",
+      "set": "paraphrase",
+      "question": "Would failing linear algebra again hurt my graduation date?",
+      "expected": [
+        "estimate_graduation"
+      ],
+      "called": [
+        "estimate_graduation"
+      ],
+      "tools_ok": true,
+      "facts_ok": true,
+      "passed": true,
+      "ms": 1
+    }
+  ]
+}

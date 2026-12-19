@@ -1,0 +1,16 @@
+# LLM agent mode (LangChain 1.x)
+-r requirements.txt
+langchain>=1.0
+langgraph>=1.0
+langchain-community
+sqlalchemy>=2.0
+
+# Choose ONE model provider (uncomment the one you use):
+langchain-openai            # MURSHID_MODEL=openai:...
+# langchain-google-genai    # MURSHID_MODEL=google_genai:...
+# langchain-ollama          # MURSHID_MODEL=ollama:...   (free, runs locally)
+# langchain-anthropic       # MURSHID_MODEL=anthropic:...
+
+# Optional: the course-style pandas visualisation agent (murshid/agent/viz_agent.py)
+# langchain-experimental
+# pandas

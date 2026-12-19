@@ -1,0 +1,4 @@
+# Offline mode + web UI (enough for the classroom demo without internet)
+flask>=3.0
+matplotlib>=3.8
+pydantic>=2.6

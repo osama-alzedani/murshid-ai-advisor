@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Murshid · AI Academic Advisor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#35E0C2"/><stop offset="1" stop-color="#9B7BFF"/>
+          </linearGradient>
+        </defs>
+        <circle cx="24" cy="24" r="21" fill="none" stroke="url(#lg)" stroke-width="2.5"/>
+        <path d="M24 7 L28.5 24 L24 41 L19.5 24 Z" fill="url(#lg)"/>
+        <path d="M7 24 L24 19.5 L41 24 L24 28.5 Z" fill="#E8ECF4" opacity=".35"/>
+        <circle cx="24" cy="24" r="3" fill="#0B1020" stroke="#E8ECF4" stroke-width="1.5"/>
+      </svg>
+      <div>
+        <div class="name">Murshid</div>
+        <div class="tag">AI academic advisor · LangChain agent</div>
+      </div>
+    </div>
+    <div class="controls">
+      <label class="field"><span>Student</span><select id="student"></select></label>
+      <div class="segmented" id="engines" role="radiogroup" aria-label="Agent engine"></div>
+    </div>
+  </header>
+
+  <main class="grid">
+    <aside class="panel left">
+      <div id="card" class="card"></div>
+      <div class="sugg">
+        <h4>Try asking</h4>
+        <div id="chips" class="chips"></div>
+      </div>
+      <button id="noteBtn" class="ghost">✍️&nbsp; Write advising note</button>
+    </aside>
+
+    <section class="panel chat">
+      <div id="thread" class="thread">
+        <div class="empty" id="empty">
+          <div class="empty-title">Ask anything about your studies.</div>
+          <div class="empty-sub">Every number comes from a tool call — watch the agent think on the right.</div>
+        </div>
+      </div>
+      <form id="ask" class="ask" autocomplete="off">
+        <input id="q" placeholder="Ask about GPA, courses, graduation… (English or Arabic)" aria-label="Question">
+        <button type="submit" id="send">Send</button>
+      </form>
+    </section>
+
+    <aside class="panel trace">
+      <div class="trace-head">
+        <h3>Agent trace</h3>
+        <span id="engineLabel" class="engine-label"></span>
+      </div>
+      <ol id="trace" class="trace-list"></ol>
+      <div id="stats" class="stats"></div>
+    </aside>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head"><h3>Advising note</h3><button id="closeModal" class="x" aria-label="Close">×</button></div>
+      <div id="modalHow" class="modal-how"></div>
+      <pre id="modalBody" class="modal-body"></pre>
+    </div>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
